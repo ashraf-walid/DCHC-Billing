@@ -13,14 +13,14 @@ if (!process.env.MONGODB_URI) {
 }
 
 if (process.env.NODE_ENV === "development") {
-  // في الديفيلوبمنت نخزن الكلاينت في global علشان ما يتكرر الاتصال
+  // In development, we store the client in global so that the connection is not repeated.
   if (!global._mongoClientPromise) {
     client = new MongoClient(uri, options);
     global._mongoClientPromise = client.connect();
   }
   clientPromise = global._mongoClientPromise;
 } else {
-  // في البروكشن اتصال واحد فقط
+  // In production, only one connection
   client = new MongoClient(uri, options);
   clientPromise = client.connect();
 }

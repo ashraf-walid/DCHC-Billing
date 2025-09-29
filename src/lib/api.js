@@ -1,4 +1,6 @@
+
 // src/lib/api.js
+
 export async function fetchWithAuth(url, options = {}) {
   const response = await fetch(url, {
     ...options,

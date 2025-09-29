@@ -4,6 +4,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState([]);
@@ -11,6 +12,7 @@ export default function AdminUsersPage() {
   const [errorMsg, setErrorMsg] = useState(null);
   const [search, setSearch] = useState("");
   const [debounced, setDebounced] = useState("");
+  const router = useRouter();
 
   // 📌 Download users from the API
   async function fetchUsers() {
@@ -20,6 +22,7 @@ export default function AdminUsersPage() {
       const res = await fetch("/api/admin/users");
       if (!res.ok) {
         const text = await res.text().catch(() => "");
+        router.push("/");
         throw new Error(`HTTP ${res.status}${text ? `: ${text}` : ""}`);
       }
       const data = await res.json();
