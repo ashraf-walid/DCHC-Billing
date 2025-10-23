@@ -43,3 +43,7 @@ next-env.d.ts
 
 # Ignore scripts folder
 scripts/createAdmin.js
+
+# Ignore avis log file
+navis-log.json
+NAVIS-INVOICES.json

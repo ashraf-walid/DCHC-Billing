@@ -89,6 +89,7 @@ export const getSummaryTableDefinition = (invoice) => {
       },
     },
     margin: [0, 10, 0, 0],
+    absolutePosition: { x: 30, y: 640 },
   };
 };
 

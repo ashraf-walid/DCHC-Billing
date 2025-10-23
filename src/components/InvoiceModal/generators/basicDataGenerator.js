@@ -1,14 +1,45 @@
 // src/components/InvoiceModal/generators/basicDataGenerator.js
 
 import { fixRTL } from "../../../lib/utils";
-import { INVOICE_TEXTS } from "../../../constants/invoiceTexts";
+import { formatCustomDate } from "../../../lib/utils";
+
+// Basic Data Text Constants
+const BASIC_DATA_TEXTS = {
+  SHIP_NAME: "اسم  السفينة",
+  TRIP_NUMBER: "رقم  الرحلة",
+  ARRIVAL_TIME: "ميعاد  الوصول",
+  DISBURSEMENT_DATE: "تاريخ  الصرف",
+  ISSUE_DATE: "تاريخ  الاصدار",
+  POLICY_NUMBER: "رقم  الحجز",
+  COMBINED_POLICY: "",
+  INVOICE_NUMBER: "رقم  الفاينل",
+  INVOICE_NUMBER2: "رقم  الدرافت",
+  OFFICE_NAME: "اسم  المكتب",
+  AGENCY_NAME: "اسم  التوكيل",
+  EXCHANGE_RATE: "سعر  الصرف",
+  CUSTOMER_NAME: "اسم  العميل",
+  TAX_NUMBER_LABEL: "الرقم  الضريبي",
+  INVOICE_TYPE: "نوع الفاتورة",
+};
 
 export const getBasicData = (invoice) => {
   function truncateText(text, maxLength = 100) {
     if (!text) return "";
     return text.length > maxLength ? text.substring(0, maxLength) + "..." : text;
   }
+
+  if (invoice['Invoice Type'] === 'فاتورة تحصيل نقدى صادر') {
+    BASIC_DATA_TEXTS.POLICY_NUMBER = "رقم  الحجز";
+    BASIC_DATA_TEXTS.COMBINED_POLICY = "";
+  }
   
+  if (invoice['Invoice Type'] === 'CUSTMER-CASH تحصيل نقدى عملاء بالجنيه') {
+    BASIC_DATA_TEXTS.POLICY_NUMBER = "رقم  البوليصة";
+    BASIC_DATA_TEXTS.COMBINED_POLICY = "بوليصة  مجمعة";
+  }
+
+  const safe = (value) => (value !== undefined && value !== null ? value : "");
+
   return {
     columns: [
       // Left column - Table of items
@@ -18,12 +49,12 @@ export const getBasicData = (invoice) => {
           body: [
             [
               {
-                text: invoice["Vessel Name"] || "",
+                text: safe(invoice["Vessel Name"]),
                 alignment: "right",
                 fontSize: 10,
               },
               {
-                text: fixRTL(INVOICE_TEXTS.SHIP_NAME),
+                text: fixRTL(BASIC_DATA_TEXTS.SHIP_NAME),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
@@ -31,12 +62,12 @@ export const getBasicData = (invoice) => {
             ],
             [
               {
-                text: fixRTL(invoice["Key"]) || "______",
+                text: safe(invoice["Key"]) || "",
                 fontSize: 10,
                 alignment: "right",
               },
               {
-                text: fixRTL(INVOICE_TEXTS.TRIP_NUMBER),
+                text: fixRTL(BASIC_DATA_TEXTS.TRIP_NUMBER),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
@@ -44,12 +75,12 @@ export const getBasicData = (invoice) => {
             ],
             [
               {
-                text: invoice["Vessel ATA"] || "",
+                text: safe(formatCustomDate(invoice["Vessel ATA"])),
                 alignment: "right",
                 fontSize: 10,
               },
               {
-                text: fixRTL(INVOICE_TEXTS.ARRIVAL_TIME),
+                text: fixRTL(BASIC_DATA_TEXTS.ARRIVAL_TIME),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
@@ -57,12 +88,12 @@ export const getBasicData = (invoice) => {
             ],
             [
               {
-                text: fixRTL(invoice["Key"]) || "______",
+                text: fixRTL(safe(invoice?.details?.DisbursementDate)) || "",
                 alignment: "right",
                 fontSize: 10,
               },
               {
-                text: fixRTL(INVOICE_TEXTS.DISBURSEMENT_DATE),
+                text: fixRTL(BASIC_DATA_TEXTS.DISBURSEMENT_DATE),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
@@ -70,12 +101,12 @@ export const getBasicData = (invoice) => {
             ],
             [
               {
-                text: invoice["Final_Date"] || "",
+                text: fixRTL(safe(formatCustomDate(invoice?.details?.InvoiceIssueDate))) || "",
                 alignment: "right",
                 fontSize: 10,
               },
               {
-                text: fixRTL(INVOICE_TEXTS.ISSUE_DATE),
+                text: fixRTL(BASIC_DATA_TEXTS.ISSUE_DATE),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
@@ -83,21 +114,21 @@ export const getBasicData = (invoice) => {
             ],
             [
               {
-                text: fixRTL(invoice["Key Word 2"]) || "",
+                text: fixRTL(safe(invoice["Key Word 2"])) || "",
                 alignment: "right",
                 fontSize: 10,
               },
               {
-                text: fixRTL(INVOICE_TEXTS.POLICY_NUMBER),
+                text: fixRTL(BASIC_DATA_TEXTS.POLICY_NUMBER),
                 bold: true,
                 fontSize: 10,
                 alignment: "right",
               },
             ],
             [
-              { text: fixRTL(invoice["Key"]) || "", alignment: "right", fontSize: 10 },
+              { text: fixRTL(safe(invoice["Key"])) || "", alignment: "right", fontSize: 10 },
               {
-                text: fixRTL(INVOICE_TEXTS.COMBINED_POLICY),
+                text: fixRTL(BASIC_DATA_TEXTS.COMBINED_POLICY),
                 fontSize: 10,
                 bold: true,
                 alignment: "right",
@@ -136,53 +167,53 @@ export const getBasicData = (invoice) => {
         stack: [
           {
             text: fixRTL(
-              `${INVOICE_TEXTS.INVOICE_NUMBER}: ${invoice["Final Nbr"] || ""} -  ${ INVOICE_TEXTS.INVOICE_NUMBER2}: ${invoice["Draft Nbr"] || ""}`
+              `${BASIC_DATA_TEXTS.INVOICE_NUMBER}: ${invoice["Final Nbr"] || ""} -  ${ BASIC_DATA_TEXTS.INVOICE_NUMBER2}: ${invoice["Draft Nbr"] || ""}`
                
             ),
             alignment: "right",
             fontSize: 10,
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
           },
           {
-            text: fixRTL(`${INVOICE_TEXTS.OFFICE_NAME}: ${invoice["Payee"] || ""}`),
+            text: fixRTL(`${BASIC_DATA_TEXTS.OFFICE_NAME}: ${invoice["Payee"] || ""}`),
             alignment: "right",
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
             fontSize: 10,
           },
           {
-            text: fixRTL(`${INVOICE_TEXTS.AGENCY_NAME}: ${invoice["Key Word 3"] || ""}`),
+            text: fixRTL(`${BASIC_DATA_TEXTS.AGENCY_NAME}: ${invoice["Key Word 3"] || ""}`),
             alignment: "right",
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
             fontSize: 10,
           },
           {
-            text: fixRTL(`${INVOICE_TEXTS.EXCHANGE_RATE}: ${invoice["Exchange Rate"] || "" } ${invoice["Currency"] || "" }`),
+            text: fixRTL(`${BASIC_DATA_TEXTS.EXCHANGE_RATE}: ${invoice["Exchange Rate"] || "" } ${invoice["Currency"] || "" }`),
             alignment: "right",
-            margin: [0, 0, 0, 5],
-            fontSize: 10,
-          },
-          {
-            text: fixRTL(
-              `${INVOICE_TEXTS.CUSTOMER_NAME}: ${truncateText(invoice["Contract Customer Name"], 55) || ""}`
-            ),
-            alignment: "right",
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
             fontSize: 10,
           },
           {
             text: fixRTL(
-              `${INVOICE_TEXTS.TAX_NUMBER_LABEL}: ${invoice["Contract Customer"] || ""}`
+              `${BASIC_DATA_TEXTS.CUSTOMER_NAME}: ${truncateText(invoice["Contract Customer Name"], 55) || ""}`
             ),
             alignment: "right",
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
             fontSize: 10,
           },
           {
             text: fixRTL(
-              `${INVOICE_TEXTS.INVOICE_TYPE}: ${invoice["Invoice Type"] || ""}`
+              `${BASIC_DATA_TEXTS.TAX_NUMBER_LABEL}: ${invoice["Contract Customer"] || ""}`
             ),
             alignment: "right",
-            margin: [0, 0, 0, 5],
+            margin: [0, 0, 0, 2],
+            fontSize: 10,
+          },
+          {
+            text: fixRTL(
+              `${BASIC_DATA_TEXTS.INVOICE_TYPE}: ${invoice["Invoice Type"] || ""}`
+            ),
+            alignment: "right",
+            margin: [0, 0, 0, 2],
             fontSize: 10,
           },
         ],

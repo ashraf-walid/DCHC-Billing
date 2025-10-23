@@ -1,8 +1,18 @@
 // src/components/InvoiceModal/generators/headerGenerator.js
 
 import { fixRTL } from "../../../lib/utils";
-import { INVOICE_TEXTS } from "../../../constants/invoiceTexts";
 import logoBase64 from "../../../assets/logoBase64";
+
+// Company Information Constants
+const COMPANY_TEXTS = {
+  COMPANY_NAME: "فرع  شركة دمياط لتداول الحاويات والبضائع",
+  FREE_ZONE: "منطقة  حرة خاصة",
+  FINANCIAL_SECTOR: "قطاع  الشئون المالية والإقتصادية",
+  REVENUE_DEPARTMENT: "إدارة  الإيرادات",
+  TAX_REGISTRATION: "تسجيـل  ضريبي",
+  TAX_NUMBER: "100/221/823",
+  CASH_COLLECTION_INVOICE: "فاتورة  تحصيل نقدي",
+};
 
 export const getHeader = (invoice, formattedDate, formattedTime) => {
   return {
@@ -12,19 +22,19 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
         stack: [
           logoBase64
             ? {
-                image: logoBase64,
-                width: 80,
-                alignment: "right",
-                margin: [-5, 0, 0, 0],
-              }
+              image: logoBase64,
+              width: 75,
+              alignment: "right",
+              margin: [-5, 0, 0, 0],
+            }
             : {},
           {
             stack: [
               {
                 stack: [
                   {
-                    text: fixRTL(INVOICE_TEXTS.TAX_REGISTRATION),
-                    fontSize: 11,
+                    text: fixRTL(COMPANY_TEXTS.TAX_REGISTRATION),
+                    fontSize: 10,
                     alignment: "right",
                     margin: [0, 0, 0, 0],
                   },
@@ -34,7 +44,7 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
                         type: "line",
                         x1: 0,
                         y1: 0,
-                        x2: 62,
+                        x2: 58,
                         y2: 0,
                         lineWidth: 0.9,
                       },
@@ -43,8 +53,8 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
                     margin: [0, 0, 0, 0],
                   },
                   {
-                    text: fixRTL(INVOICE_TEXTS.TAX_NUMBER),
-                    fontSize: 11,
+                    text: fixRTL(COMPANY_TEXTS.TAX_NUMBER),
+                    fontSize: 10,
                     alignment: "right",
                     margin: [0, 0, 0, 0],
                   },
@@ -54,7 +64,7 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
                         type: "line",
                         x1: 0,
                         y1: 0,
-                        x2: 62,
+                        x2: 58,
                         y2: 0,
                         lineWidth: 0.9,
                       },
@@ -74,22 +84,41 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
       {
         stack: [
           {
-            text: fixRTL(INVOICE_TEXTS.COMPANY_NAME),
+            text: fixRTL(COMPANY_TEXTS.COMPANY_NAME),
             fontSize: 13,
           },
-          { text: fixRTL(INVOICE_TEXTS.FREE_ZONE), fontSize: 11 },
+          { text: fixRTL(COMPANY_TEXTS.FREE_ZONE), fontSize: 10 },
           {
-            text: fixRTL(INVOICE_TEXTS.FINANCIAL_SECTOR),
+            text: fixRTL(COMPANY_TEXTS.FINANCIAL_SECTOR),
+            fontSize: 11,
+          },
+          {
+            text: fixRTL(COMPANY_TEXTS.REVENUE_DEPARTMENT),
             fontSize: 12,
           },
           {
-            text: fixRTL(INVOICE_TEXTS.REVENUE_DEPARTMENT),
-            fontSize: 14,
+            text: fixRTL(COMPANY_TEXTS.CASH_COLLECTION_INVOICE),
+            fontSize: 11,
             bold: true,
+            alignment: "center",
+            margin: [0, 3, 0, -2],
+          },
+          {
+            canvas: [
+              {
+                type: "line",
+                x1: 0,
+                y1: 0,
+                x2: 95,
+                y2: 0,
+                lineWidth: 1,
+              },
+            ],
+            alignment: "center",
           },
         ],
         alignment: "center",
-        margin: [0, 0, 0, 20],
+        margin: [0, 0, 0, 0],
         width: "*", // Takes the remaining space
       },
 
@@ -99,7 +128,7 @@ export const getHeader = (invoice, formattedDate, formattedTime) => {
           { text: formattedDate },
           { text: formattedTime },
           {
-            text: fixRTL(`${INVOICE_TEXTS.DEPOSIT_NUMBER}: ${invoice["رقم الامانة"] || ""}`),
+            text: fixRTL(`رقم الأمانة: ${invoice["رقم الامانة"] || ""}`),
             fontSize: 10,
             bold: true,
           },

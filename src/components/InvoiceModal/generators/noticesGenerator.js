@@ -1,11 +1,26 @@
 // src/components/InvoiceModal/generators/noticesGenerator.js
 
 import { fixRTL } from "../../../lib/utils";
-import { INVOICE_TEXTS } from "../../../constants/invoiceTexts";
 
-export const getCustomsNotice = () => {
+// Notice Text Constants
+const NOTICE_TEXTS = {
+  CUSTOMS_NOTICE: "لا مانع من صرف مشمول البوليصة عالية تحت الملاحظة الجمركية",
+  DATE_PLACEHOLDER: "تاريخ:       /            /         ",
+  FINAL: "FINAL",
+};
+
+export const getCustomsNotice = (invoiceType) => {
+  if(invoiceType === 'فاتورة تحصيل نقدى صادر') {
+    return {
+      text: fixRTL('لا  يعتد بالفاتورة بدون ايصال السداد'),
+      fontSize: 12,
+      bold: true,
+      alignment: "center",
+      margin: [0, 40, 0, 10],
+    }
+  }
   return {
-    text: fixRTL(INVOICE_TEXTS.CUSTOMS_NOTICE),
+    text: fixRTL(NOTICE_TEXTS.CUSTOMS_NOTICE),
     fontSize: 12,
     bold: true,
     alignment: "center",
@@ -13,9 +28,12 @@ export const getCustomsNotice = () => {
   };
 };
 
-export const getDateSection = () => {
+export const getDateSection = (invoiceType) => {
+  if(invoiceType === 'فاتورة تحصيل نقدى صادر') {
+    return;
+  }
   return {
-    text: fixRTL(INVOICE_TEXTS.DATE_PLACEHOLDER),
+    text: fixRTL(NOTICE_TEXTS.DATE_PLACEHOLDER),
     fontSize: 14,
     bold: true,
     alignment: "center",
@@ -23,9 +41,12 @@ export const getDateSection = () => {
   };
 };
 
-export const getFinalSection = () => {
+export const getFinalSection = (invoiceType) => {
+  if(invoiceType === 'فاتورة تحصيل نقدى صادر') {
+    return;
+  }
   return {
-    text: INVOICE_TEXTS.FINAL,
+    text: NOTICE_TEXTS.FINAL,
     fontSize: 14,
     bold: true,
     alignment: "center",
@@ -33,7 +54,10 @@ export const getFinalSection = () => {
   };
 };
 
-export const getSeparatorLine = () => {
+export const getSeparatorLine = (invoiceType) => {
+  if(invoiceType === 'فاتورة تحصيل نقدى صادر') {
+    return;
+  }
   return {
     canvas: [
       { type: "line", x1: 0, y1: 0, x2: 555, y2: 0, lineWidth: 1 },
@@ -42,7 +66,10 @@ export const getSeparatorLine = () => {
   };
 };
 
-export const getSeparatorLineWithMargin = () => {
+export const getSeparatorLineWithMargin = (invoiceType) => {
+  if(invoiceType === 'فاتورة تحصيل نقدى صادر') {
+    return;
+  }
   return {
     canvas: [
       { type: "line", x1: 0, y1: 0, x2: 555, y2: 0, lineWidth: 1 },

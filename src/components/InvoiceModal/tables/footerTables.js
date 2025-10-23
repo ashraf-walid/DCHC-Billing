@@ -18,7 +18,7 @@ export const getFooterTablesDefinition = (invoice) => {
             ],
             [
               { text: "", alignment: "center", fontSize: 10 },
-              { text: "Mosaad", alignment: "center", fontSize: 10 },
+              { text: invoice["Final_User"], alignment: "center", fontSize: 10 },
             ],
           ],
         },
@@ -45,7 +45,7 @@ export const getFooterTablesDefinition = (invoice) => {
             [
               { text: "", alignment: "center", fontSize: 10 },
               { text: "", alignment: "center", fontSize: 10 },
-              { text: invoice["Final_User"], alignment: "center", fontSize: 10 },
+              { text: ".", alignment: "center", fontSize: 10 },
             ],
           ],
         },
@@ -56,8 +56,10 @@ export const getFooterTablesDefinition = (invoice) => {
           vLineColor: () => "#aaa",
         },
         margin: [0, 10, 0, 0],
+        
       },
     ],
     columnGap: 20, // Distance between tables
+    absolutePosition: { x: 30, y: 775 },
   };
 };

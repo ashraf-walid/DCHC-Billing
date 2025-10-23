@@ -1,0 +1,43 @@
+  {
+    "rawText": "{
+    'SalesId': 'INV-C25-9348',
+     'InvoiceGroupNo': '645',
+     'InvoiceIssueDate': '10/16/2025',
+     'SalesPoolId': 'EGP',
+     'SalesUnitId': 'A',
+     'CurrencyCode': 'EGP',
+     'ExchangeRate': '47.78',
+     'PaymTermId': 'نقدي',
+     'IsCorrectionInvoice': '0',
+     'OriginalInvoiceId': '',
+     'InterfaceType': '', 
+     'ShippingLineCode': '123',
+     'ShippingLineName': '123',
+     'ShippingAgencyCode': '456',
+     'ShippingAgencyName': '456',
+     'financialDimensionSegments': 'GENERAL|IMPRT|CUSTMER-CASH تحصيل نقدى عملاء|HMM|MSC REEF|||||||||EGP',
+     'externalCustomerNumberId': '010007000100040014000',
+     'PaymMethod': 'Cash',
+     'SalesInvoiceLines': [
+     {
+     'externalItemNumberId': 'OTSI40FD',
+     'SalesQty': '3',
+     'SalesPrice': '1194.5',
+     'LineAmount': '3583.5',
+     'LineAmountEgp': '3583.5',
+     'LineAmountWithTax': '4085.19',
+     'LineAmountWithTaxEgp': '4085.19',
+     'TaxGroup': '14%',
+     'TaxValue': '501.69000000000005',
+     'ContainerType': 'rty',
+     'financialDimensionSegments': '|||||40|full|45G1|false|false|true||OTHERS_SERVICES|'}]}",
+    "receivedAt": "10/18/2025, 9:13:17 AM"
+  }
+
+
+      "rawText": "{'SalesId': 'INV-C25-9367', 
+      'InvoiceGroupNo': '645',
+      'InvoiceIssueDate': '10/18/2025',
+      'SalesPoolId': 'EGP','SalesUnitId': 'A',
+      'CurrencyCode': 'EGP','ExchangeRate': '47.72',
+      'PaymTermId': 'نقدي','IsCorrectionInvoice': '0','OriginalInvoiceId': '','InterfaceType': '', 'ShippingLineCode': '123','ShippingLineName': '123','ShippingAgencyCode': '456','ShippingAgencyName': '456','financialDimensionSegments': 'GENERAL|IMPRT|CUSTMER-CASH تحصيل نقدى عملاء|ONE|YM WISH|||||||||EGP','externalCustomerNumberId': '010007000100042132000','PaymMethod': 'Cash','SalesInvoiceLines': [{'externalItemNumberId': 'STORI20FD','SalesQty': '17','SalesPrice': '404.21647058823527','LineAmount': '6871.679999999999','LineAmountEgp': '6871.679999999999','LineAmountWithTax': '7833.7152','LineAmountWithTaxEgp': '7833.7152','TaxGroup': '14%','TaxValue': '962.0352','ContainerType': 'rty','financialDimensionSegments': '|||||20|full|2200|false|true|false||STORAGE|'},{'externalItemNumberId': 'OTSI20FD','SalesQty': '1','SalesPrice': '1193.0','LineAmount': '1193.0','LineAmountEgp': '1193.0','LineAmountWithTax': '1360.02','LineAmountWithTaxEgp': '1360.02','TaxGroup': '14%','TaxValue': '167.02','ContainerType': 'rty','financialDimensionSegments': '|||||20|full|2200|false|false|true||OTHERS_SERVICES|'}]}",

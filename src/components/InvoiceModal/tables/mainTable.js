@@ -2,7 +2,7 @@
 
 import { fixRTL } from "../../../lib/utils";
 
-export const getMainTableDefinition = (items) => {
+export const getMainTableDefinition = (items, DATA_TEXTS) => {
   const fontSize = 10;
   return {
     table: {
@@ -12,49 +12,49 @@ export const getMainTableDefinition = (items) => {
         // Header row (العناوين)
         [
           {
-            text: fixRTL("الوصف"),
+            text: fixRTL(DATA_TEXTS.DESC),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("تاريخ  الصرف"),
+            text: fixRTL(DATA_TEXTS.DATE),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("التعريفة"),
+            text: fixRTL(DATA_TEXTS.TARIFF),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("الأيام"),
+            text: fixRTL(DATA_TEXTS.DAYS),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("العدد"),
+            text: fixRTL(DATA_TEXTS.CONTAINERS),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("السعر"),
+            text: fixRTL(DATA_TEXTS.PRICE),
             bold: true,
             alignment: "center",
             valign: "middle",
             fontSize: fontSize,
           },
           {
-            text: fixRTL("الإجمالي"),
+            text: fixRTL(DATA_TEXTS.TOTAL),
             bold: true,
             alignment: "center",
             valign: "middle",
@@ -67,10 +67,7 @@ export const getMainTableDefinition = (items) => {
           .filter((item) => item.tariff && item.tariff.trim() !== "")
           .map((item) => [
             {
-              text: fixRTL(item.desc) || "",
-              alignment: "center",
-              valign: "middle",
-              fontSize: fontSize,
+              text: fixRTL(item.desc) || "", alignment: "center", valign: "middle", fontSize: fontSize,
             },
             { text: item.date || "", alignment: "center", valign: "middle", fontSize: fontSize, },
             { text: item.tariff || "", alignment: "center", valign: "middle", fontSize: fontSize, },
@@ -82,13 +79,13 @@ export const getMainTableDefinition = (items) => {
               fontSize: fontSize,
             },
             {
-              text: item.price ? item.price.toFixed(2) : "",
+              text: item.price ? item.price : "",
               alignment: "center",
               valign: "middle",
               fontSize: fontSize,
             },
             {
-              text: item.total ? item.total.toFixed(2) : "",
+              text: item.total ? item.total : "",
               alignment: "center",
               valign: "middle",
               fontSize: fontSize,
@@ -98,10 +95,10 @@ export const getMainTableDefinition = (items) => {
     },
     layout: {
       hLineWidth: function (i, node) {
-        return 1;
+        return 0.8;
       }, // Horizontal line thickness
       vLineWidth: function (i, node) {
-        return 1;
+        return 0.8;
       }, // Vertical line thickness
       hLineColor: function (i, node) {
         return "#000";
@@ -110,6 +107,6 @@ export const getMainTableDefinition = (items) => {
         return "#000";
       }, // Vertical line color
     },
-    margin: [0, 10, 0, 0],
+    margin: [0, 4, 0, 0],
   };
 };
